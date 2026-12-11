@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BK.FixStore | Accesorios para Celulares en Concepción, Tucumán</title>
+  <meta
+    name="description"
+    content="BK.FixStore: cargadores rápidos, cables, auriculares, fundas MagSafe, vidrios templados y protectores de cámaras en Concepción, Tucumán. Pedí por WhatsApp."
+  />
+  <meta name="theme-color" content="#0b0d12" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Barra superior de envíos y contacto -->
+  <div class="announcement-bar">
+    <p>
+      <i class="fa-solid fa-motorcycle" aria-hidden="true"></i>
+      Envíos en <strong>Concepción, Tucumán</strong> ($1.000) y zonas alrededores (a concordar) ·
+      <a
+        href="https://wa.me/5493865228991?text=Hola%20BK.FixStore!%20Quisiera%20hacer%20una%20consulta."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Pedí directo por WhatsApp
+      </a>
+    </p>
+  </div>
+
+  <!-- Header Sticky -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="Inicio BK.FixStore">
+        <span class="logo-mark" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span>
+        <span>BK<span class="logo-dot">.</span>FixStore</span>
+      </a>
+
+      <!-- Buscador -->
+      <div class="search-wrapper" role="search">
+        <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Buscar cargadores, cables, fundas, AirPods..."
+          aria-label="Buscar productos"
+          autocomplete="off"
+        />
+        <button type="button" id="clearSearchBtn" class="clear-btn" aria-label="Limpiar búsqueda" hidden>
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Acciones del header -->
+      <div class="header-actions">
+        <a
+          href="https://www.instagram.com/bk.fixstore"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="icon-action-btn"
+          aria-label="Instagram oficial @bk.fixstore"
+          title="Instagram @bk.fixstore"
+        >
+          <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+        </a>
+
+        <button
+          type="button"
+          id="openCartBtn"
+          class="cart-btn"
+          aria-label="Abrir carrito de compras"
+          aria-controls="cartDrawer"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+          <span class="cart-label">Carrito</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          class="mobile-menu-btn"
+          aria-label="Abrir menú de navegación"
+          aria-controls="mainNav"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navegación principal -->
+    <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+      <div class="container nav-inner">
+        <a href="#catalogo" class="nav-link">Catálogo</a>
+        <a href="#categorias" class="nav-link">Categorías</a>
+        <a href="#como-comprar" class="nav-link">Cómo Comprar</a>
+        <a href="#envios" class="nav-link">Envíos</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Principal -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-tag">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Concepción, Tucumán
+          </span>
+          <h1>Accesorios y carga rápida para tu celular</h1>
+          <p class="hero-lead">
+            Cargadores de 20W y 25W, cables Lightning y USB-C, auriculares, fundas MagSafe y
+            templados con entrega rápida y atención personalizada por WhatsApp.
+          </p>
+          <div class="hero-cta">
+            <a href="#catalogo" class="btn btn-primary">
+              <i class="fa-solid fa-grid-2" aria-hidden="true"></i> Ver Catálogo
+            </a>
+            <a
+              href="https://wa.me/5493865228991?text=Hola%20BK.FixStore!%20Quisiera%20consultar%20disponibilidad%20para%20mi%20celular."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp"
+            >
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar por WhatsApp
+            </a>
+          </div>
+          <ul class="hero-trust">
+            <li><i class="fa-solid fa-bolt" aria-hidden="true"></i> Carga rápida verificada</li>
+            <li><i class="fa-solid fa-truck-fast" aria-hidden="true"></i> Envíos en el día en Concepción</li>
+            <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Atención directa</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-card">
+            <span class="hero-card-badge">Destacado</span>
+            <img
+              id="heroFeaturedImg"
+              src="imagen/Cargador-Completo-Carga-Rapido-25W-USB-C.png"
+              alt="Cargador rápido 25W"
+            />
+            <div class="hero-card-info">
+              <strong>Combo Carga Rápida 25W</strong>
+              <span>Cabezal USB-C + Cable Lightning</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra de Categorías Rápidas + Ofertas -->
+    <section class="quick-categories" id="categorias" aria-label="Filtrar por categoría">
+      <div class="container">
+        <div class="quick-categories-list" role="tablist">
+          <button type="button" class="pill-btn active" data-category="todos" role="tab" aria-selected="true">
+            Todos
+          </button>
+          <button type="button" class="pill-btn pill-btn-sale" id="salePillBtn" aria-pressed="false">
+            <i class="fa-solid fa-fire" aria-hidden="true"></i> Ofertas
+          </button>
+          <button type="button" class="pill-btn" data-category="cargadores" role="tab" aria-selected="false">
+            Cargadores
+          </button>
+          <button type="button" class="pill-btn" data-category="cables" role="tab" aria-selected="false">
+            Cables
+          </button>
+          <button type="button" class="pill-btn" data-category="auriculares" role="tab" aria-selected="false">
+            Auriculares
+          </button>
+          <button type="button" class="pill-btn" data-category="fundas" role="tab" aria-selected="false">
+            Fundas
+          </button>
+          <button type="button" class="pill-btn" data-category="templados" role="tab" aria-selected="false">
+            Templados
+          </button>
+          <button type="button" class="pill-btn" data-category="cubre-camaras" role="tab" aria-selected="false">
+            Cubre Cámaras
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo de Productos -->
+    <section class="catalog-section" id="catalogo">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div>
+            <h2 id="catalogHeading">Catálogo de Productos</h2>
+            <p id="resultsCounter" class="muted">Mostrando todos los productos</p>
+          </div>
+
+          <div class="catalog-controls">
+            <button
+              type="button"
+              id="onlySaleToggleBtn"
+              class="sale-filter-btn"
+              aria-pressed="false"
+            >
+              <i class="fa-solid fa-tag" aria-hidden="true"></i> Solo ofertas
+            </button>
+
+            <div class="sort-control">
+              <label for="sortSelect">Ordenar por:</label>
+              <select id="sortSelect">
+                <option value="featured">Destacados</option>
+                <option value="price-asc">Menor precio</option>
+                <option value="price-desc">Mayor precio</option>
+                <option value="name-asc">Nombre (A - Z)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grilla dinámica -->
+        <div class="products-grid" id="productsGrid" aria-live="polite"></div>
+
+        <!-- Estado vacío -->
+        <div class="empty-state" id="emptyState" hidden>
+          <i class="fa-solid fa-box-open" aria-hidden="true"></i>
+          <h3>No encontramos productos para tu búsqueda</h3>
+          <p>Probá con otro término o restablecé los filtros para ver todo el catálogo.</p>
+          <button type="button" id="resetFiltersBtn" class="btn btn-primary btn-sm">Ver todos los productos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo Comprar -->
+    <section class="info-section" id="como-comprar">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-tag">Compra Simple</span>
+          <h2>¿Cómo hacer tu pedido en BK.FixStore?</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="info-card">
+            <span class="step-number">01</span>
+            <h3>Elegí tus accesorios</h3>
+            <p>Tocá cualquier producto para ver sus especificaciones o agregalo directo al carrito.</p>
+          </article>
+
+          <article class="info-card">
+            <span class="step-number">02</span>
+            <h3>Completá tu dirección</h3>
+            <p>Ingresá tu nombre, calle, altura, barrio y referencias para coordinar la entrega sin vueltas.</p>
+          </article>
+
+          <article class="info-card">
+            <span class="step-number">03</span>
+            <h3>Confirmá por WhatsApp</h3>
+            <p>Se genera automáticamente el detalle completo de tu pedido listo para enviar a nuestro chat.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Información de Envíos y Contacto -->
+    <section class="shipping-section" id="envios">
+      <div class="container shipping-grid">
+        <div class="shipping-card">
+          <span class="section-tag">Logística Local</span>
+          <h2>Envíos en Concepción y alrededores</h2>
+          <ul class="shipping-list">
+            <li>
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <div>
+                <strong>Dentro de Concepción, Tucumán:</strong>
+                <span>Tarifa fija de $1.000 en zona urbana.</span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <div>
+                <strong>Zonas alrededores:</strong>
+                <span>Costo a concordar según localidad y distancia.</span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <div>
+                <strong>Retiro / Punto de encuentro:</strong>
+                <span>Sin costo coordinando horario por WhatsApp.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact-card" id="contacto">
+          <span class="section-tag">Atención Directa</span>
+          <h2>¿Tenés dudas sobre compatibilidad?</h2>
+          <p>
+            Escribinos indicando el modelo de tu celular y te confirmamos stock de fundas, vidrios
+            templados o el cargador ideal para tu equipo.
+          </p>
+          <div class="contact-actions">
+            <a
+              href="https://wa.me/5493865228991?text=Hola%20BK.FixStore!%20Necesito%20asesoramiento%20para%20mi%20celular."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp"
+            >
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Escribir por WhatsApp
+            </a>
+            <a
+              href="https://www.instagram.com/bk.fixstore"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i> @bk.fixstore
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">BK<span>.</span>FixStore</strong>
+        <p class="muted">Accesorios para celulares · Concepción, Tucumán, Argentina.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#como-comprar">Cómo Comprar</a>
+        <a href="#envios">Envíos</a>
+        <a href="https://www.instagram.com/bk.fixstore" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Carrito Lateral (Drawer) -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside
+    class="cart-drawer"
+    id="cartDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="cartDrawerTitle"
+  >
+    <div class="cart-header">
+      <h2 id="cartDrawerTitle"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Tu Pedido</h2>
+      <button type="button" id="closeCartBtn" class="icon-close-btn" aria-label="Cerrar carrito">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="cart-items" id="cartItemsContainer"></div>
+
+    <div class="cart-options">
+      <div class="cart-shipping-box">
+        <label for="shippingZoneSelect" class="cart-shipping-label">Zona / Tipo de entrega:</label>
+        <select id="shippingZoneSelect" class="cart-shipping-select">
+          <option value="concepcion">Dentro de Concepción, Tucumán ($1.000)</option>
+          <option value="alrededores">Zonas alrededores (a concordar precio)</option>
+          <option value="retiro">Retiro / Punto de encuentro ($0)</option>
+        </select>
+        <small id="shippingZoneNote" class="muted">Envío tarifa fija dentro de Concepción.</small>
+      </div>
+
+      <div class="cart-customer-box">
+        <div class="cart-field-group">
+          <label for="customerNameInput" class="cart-shipping-label">Nombre y apellido *</label>
+          <input
+            type="text"
+            id="customerNameInput"
+            class="cart-note-input"
+            placeholder="Ej: Martín Gómez"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="cart-field-group" id="addressFieldsWrapper">
+          <label for="customerStreetInput" class="cart-shipping-label">Calle y altura / numeración *</label>
+          <input
+            type="text"
+            id="customerStreetInput"
+            class="cart-note-input"
+            placeholder="Ej: San Martín 450"
+            autocomplete="street-address"
+          />
+        </div>
+
+        <div class="cart-field-group" id="neighborhoodFieldWrapper">
+          <label for="customerNeighborhoodInput" class="cart-shipping-label">Barrio / Localidad y referencias *</label>
+          <input
+            type="text"
+            id="customerNeighborhoodInput"
+            class="cart-note-input"
+            placeholder="Ej: B° Centro, entre calles..., casa con rejas"
+          />
+        </div>
+
+        <div class="cart-field-group">
+          <label for="paymentMethodSelect" class="cart-shipping-label">Forma de pago:</label>
+          <select id="paymentMethodSelect" class="cart-shipping-select">
+            <option value="Efectivo">Efectivo</option>
+            <option value="Transferencia">Transferencia</option>
+            <option value="A coordinar">A coordinar por WhatsApp</option>
+          </select>
+        </div>
+
+        <div class="cart-field-group">
+          <label for="deviceModelSelect" class="cart-shipping-label">Modelo de iPhone (opcional)</label>
+          <select id="deviceModelSelect" class="cart-shipping-select">
+            <option value="">Seleccionar modelo de iPhone...</option>
+            <optgroup label="Serie iPhone 18">
+              <option value="iPhone 18">iPhone 18</option>
+              <option value="iPhone 18 Pro">iPhone 18 Pro</option>
+              <option value="iPhone 18 Pro Max">iPhone 18 Pro Max</option>
+            </optgroup>
+            <optgroup label="Serie iPhone 17">
+              <option value="iPhone 17">iPhone 17</option>
+              <option value="iPhone 17 Pro">iPhone 17 Pro</option>
+              <option value="iPhone 17 Pro Max">iPhone 17 Pro Max</option>
+            </optgroup>
+            <optgroup label="Serie iPhone 16">
+              <option value="iPhone 16">iPhone 16</option>
+              <option value="iPhone 16 Plus">iPhone 16 Plus</option>
+              <option value="iPhone 16 Pro">iPhone 16 Pro</option>
+              <option value="iPhone 16 Pro Max">iPhone 16 Pro Max</option>
+              <option value="iPhone 16e">iPhone 16e</option>
+            </optgroup>
+            <optgroup label="Serie iPhone 15">
+              <option value="iPhone 15">iPhone 15</option>
+              <option value="iPhone 15 Plus">iPhone 15 Plus</option>
+              <option value="iPhone 15 Pro">iPhone 15 Pro</option>
+              <option value="iPhone 15 Pro Max">iPhone 15 Pro Max</option>
+            </optgroup>
+            <optgroup label="Serie iPhone 14">
+              <option value="iPhone 14">iPhone 14</option>
+              <option value="iPhone 14 Pro">iPhone 14 Pro</option>
+              <option value="iPhone 14 Pro Max">iPhone 14 Pro Max</option>
+            </optgroup>
+            <optgroup label="Serie iPhone 13">
+              <option value="iPhone 13">iPhone 13</option>
+              <option value="iPhone 13 mini">iPhone 13 mini</option>
+              <option value="iPhone 13 Pro">iPhone 13 Pro</option>
+              <option value="iPhone 13 Pro Max">iPhone 13 Pro Max</option>
+            </optgroup>
+            <optgroup label="Serie iPhone 12">
+              <option value="iPhone 12">iPhone 12</option>
+              <option value="iPhone 12 mini">iPhone 12 mini</option>
+              <option value="iPhone 12 Pro">iPhone 12 Pro</option>
+              <option value="iPhone 12 Pro Max">iPhone 12 Pro Max</option>
+            </optgroup>
+            <optgroup label="Serie iPhone 11">
+              <option value="iPhone 11">iPhone 11</option>
+              <option value="iPhone 11 Pro">iPhone 11 Pro</option>
+              <option value="iPhone 11 Pro Max">iPhone 11 Pro Max</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-summary-rows">
+        <div class="summary-row">
+          <span>Subtotal productos</span>
+          <strong id="cartSubtotal">$0</strong>
+        </div>
+        <div class="summary-row">
+          <span>Envío</span>
+          <strong id="cartShipping">$1.000</strong>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Total estimado</span>
+          <strong id="cartTotal">$0</strong>
+        </div>
+      </div>
+
+      <button type="button" id="checkoutWhatsappBtn" class="btn btn-whatsapp btn-block">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Enviar Pedido por WhatsApp
+      </button>
+      <button type="button" id="clearCartBtn" class="clear-cart-link">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <!-- Modal Vista Rápida de Producto -->
+  <div
+    class="modal-backdrop"
+    id="quickViewModal"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="qvTitle"
+    hidden
+  >
+    <div class="modal-dialog">
+      <button type="button" id="closeQuickViewBtn" class="modal-close-btn" aria-label="Cerrar vista rápida">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+
+      <div class="qv-grid">
+        <div class="qv-media">
+          <span class="badge sale" id="qvSaleBadge" hidden>Oferta</span>
+          <img id="qvImage" src="" alt="" />
+        </div>
+
+        <div class="qv-details">
+          <span class="qv-category" id="qvCategory">Categoría</span>
+          <h3 class="qv-title" id="qvTitle">Nombre del producto</h3>
+
+          <div class="qv-price-row">
+            <strong class="qv-price" id="qvPrice">$0</strong>
+            <del class="qv-old-price" id="qvOldPrice" hidden>$0</del>
+            <span class="qv-discount-tag" id="qvDiscountTag" hidden>-0%</span>
+          </div>
+
+          <p class="qv-note" id="qvNote">Descripción del producto.</p>
+
+          <div class="qv-specs-box" id="qvSpecsBox">
+            <h4 class="qv-specs-heading">Especificaciones técnicas</h4>
+            <ul class="qv-specs-list" id="qvSpecsList"></ul>
+          </div>
+
+          <div class="qv-actions">
+            <div class="qv-qty-box" aria-label="Seleccionar cantidad">
+              <button type="button" id="qvQtyMinus" aria-label="Restar unidad">−</button>
+              <span id="qvQtyValue">1</span>
+              <button type="button" id="qvQtyPlus" aria-label="Sumar unidad">+</button>
+            </div>
+
+            <button type="button" id="qvAddToCartBtn" class="btn btn-primary qv-add-btn">
+              <i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Agregar al carrito
+            </button>
+          </div>
+
+          <a
+            href="#"
+            id="qvWhatsappBtn"
+            class="btn btn-whatsapp btn-sm qv-wa-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar por este producto
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación flotante (Toast) -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
