@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BK.FixStore | Tienda de Accesorios y Tecnología</title>
+
+  <!-- Fuentes Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Iconos FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Hoja de Estilos -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Barra superior deportiva -->
+  <div class="announcement-bar">
+    <span>BK.FixStore · Envíos a domicilio $1.000 dentro de Concepción, Tucumán · Zonas alrededores: a concordar precio</span>
+  </div>
+
+  <!-- Header principal -->
+  <header class="site-header" id="inicio">
+    <div class="container header-inner">
+      <a href="#inicio" class="logo" aria-label="BK.FixStore Inicio">
+        BK.Fix<span>Store</span>
+      </a>
+
+      <!-- Buscador -->
+      <div class="search-wrapper" role="search">
+        <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Buscar cargadores, cables, AirPods, fundas, templados..."
+          aria-label="Buscar productos en el catálogo"
+        />
+        <button type="button" id="clearSearchBtn" class="clear-btn" aria-label="Limpiar búsqueda" hidden>
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Navegación desktop -->
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#categorias">Categorías</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#envios">Envíos</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="https://www.instagram.com/bk.fixstore"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ig-header-btn"
+          title="Instagram BK.FixStore"
+          aria-label="Instagram de BK.FixStore"
+        >
+          <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+        </a>
+
+        <button type="button" id="openCartBtn" class="cart-btn" aria-label="Abrir carrito">
+          <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="mobileMenuBtn"
+          class="mobile-menu-btn"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Submenú rápido de categorías -->
+    <nav class="quick-categories" id="categorias" aria-label="Categorías rápidas">
+      <div class="container quick-categories-list">
+        <button type="button" class="pill-btn active" data-category="todos">Todos</button>
+        <button type="button" class="pill-btn" data-category="cargadores">Cargadores 20W / 25W</button>
+        <button type="button" class="pill-btn" data-category="cables">Cables Lightning / USB-C</button>
+        <button type="button" class="pill-btn" data-category="auriculares">AirPods Pro 2 / Earpods</button>
+        <button type="button" class="pill-btn" data-category="fundas">Fundas MagSafe</button>
+        <button type="button" class="pill-btn" data-category="templados">Templados 9D / Antiespías</button>
+        <button type="button" class="pill-btn" data-category="cubre-camaras">Protector de Cámaras</button>
+      </div>
+    </nav>
+
+    <!-- Menú móvil -->
+    <nav class="mobile-nav" id="mobileNav" hidden aria-label="Menú móvil">
+      <a href="#inicio">Inicio</a>
+      <a href="#categorias">Categorías</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#envios">Envíos</a>
+      <a href="#faq">Preguntas Frecuentes</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Deportivo -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge-stock">Servicio Tecnico & Accesorios</span>
+          <h1>Equipa tus dispositivos con el mejor estilo y protección</h1>
+          <p class="hero-subtitle">Envíos a domicilio $1.000 dentro de Concepción, Tucumán · Zonas alrededores: a concordar precio</p>
+          <p class="hero-desc">
+            Carga rápida, audio, fundas MagSafe, templados y protectores. Hacé tu pedido y coordiná la entrega directo por WhatsApp.
+          </p>
+          <div class="hero-cta">
+            <a href="#catalogo" class="btn btn-primary">Ver Productos</a>
+            <a href="#envios" class="btn btn-secondary">Ver Envíos</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="phone-mockup">
+            <div class="camera-bump">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="case-art">
+              <strong>BK.FixStore</strong>
+              <small>El Mejor Precio en Accesorios</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grilla de categorías visuales -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Explorá por categoría</h2>
+          <p>Seleccioná una categoría para filtrar el catálogo al instante</p>
+        </div>
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Catálogo de productos -->
+    <section id="catalogo" class="section section-alt">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div>
+            <h2 id="catalogHeading">Catálogo de Productos</h2>
+            <p id="resultsCount" class="muted">Mostrando 0 productos</p>
+          </div>
+          <div class="sort-control">
+            <label for="sortSelect">Ordenar por:</label>
+            <select id="sortSelect">
+              <option value="featured">Destacados</option>
+              <option value="price-asc">Menor precio</option>
+              <option value="price-desc">Mayor precio</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+
+        <div id="emptyState" class="empty-state" hidden>
+          <p>No encontramos productos que coincidan con tu búsqueda o categoría.</p>
+          <button type="button" id="resetFiltersBtn" class="btn btn-primary">Ver todo el catálogo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de Envíos -->
+    <section id="envios" class="section">
+      <div class="container shipping-container">
+        <div class="section-header">
+          <h2>Envíos a Domicilio</h2>
+          <p>Coordinación rápida en Concepción, Tucumán y zonas de los alrededores</p>
+        </div>
+
+        <div class="shipping-grid">
+          <article class="shipping-card featured-zone">
+            <i class="fa-solid fa-motorcycle shipping-icon" aria-hidden="true"></i>
+            <span class="shipping-tag">Zona Concepción</span>
+            <h3>Dentro de Concepción, Tucumán</h3>
+            <p class="shipping-price"><strong>$1.000</strong></p>
+            <p>Envíos a domicilio <strong>$1.000 solo zona dentro de Concepción, Tucumán</strong>.</p>
+          </article>
+
+          <article class="shipping-card">
+            <i class="fa-solid fa-map-location-dot shipping-icon" aria-hidden="true"></i>
+            <span class="shipping-tag">Zonas Alrededores</span>
+            <h3>Alrededores de Concepción</h3>
+            <p class="shipping-price"><strong>A concordar precio</strong></p>
+            <p>Para zonas alrededores, el costo de envío se coordina y <strong>concorda precio</strong> al confirmar el pedido.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preguntas Frecuentes -->
+    <section id="faq" class="section section-alt">
+      <div class="container faq-container">
+        <div class="section-header">
+          <h2>Preguntas Frecuentes</h2>
+          <p>Consultas habituales sobre envíos, modelos y compras</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Cuánto sale el envío a domicilio?</summary>
+            <p>Los envíos a domicilio cuestan <strong>$1.000 solo zona dentro de Concepción, Tucumán</strong>. Para <strong>zonas alrededores, a concordar precio</strong>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo consulto los modelos disponibles de Vidrios Templados y Fundas?</summary>
+            <p>Agregá los productos al carrito y enviá tu pedido por WhatsApp indicando el modelo exacto de tu celular para confirmar disponibilidad.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué diferencia hay entre el Cabezal 20W y el Cargador Completo 25W?</summary>
+            <p>El <strong>Cabezal Carga Rápido 20W USB-C</strong> es el adaptador de carga, mientras que el <strong>Cargador Completo 25W USB-C</strong> incluye el combo con cable C a Lightning.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contacto" class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#inicio" class="logo">BK.Fix<span>Store</span></a>
+        <p>Tu tienda de confianza en accesorios para celulares y tecnología en Concepción, Tucumán.</p>
+        <p class="footer-shipping-info">
+          <i class="fa-solid fa-truck" aria-hidden="true"></i>
+          Envíos a domicilio $1.000 solo zona dentro de Concepción, Tucumán · Zonas alrededores: a concordar precio.
+        </p>
+      </div>
+
+      <div class="footer-nav">
+        <h3>Navegación</h3>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#categorias">Categorías</a></li>
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#envios">Envíos</a></li>
+          <li><a href="#faq">Preguntas Frecuentes</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-social">
+        <h3>Síguenos</h3>
+        <div class="social-links">
+          <a
+            href="https://www.instagram.com/bk.fixstore"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="instagram-btn"
+            title="Instagram BK.FixStore"
+            aria-label="Instagram de BK.FixStore"
+          >
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 BK.FixStore. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Drawer Carrito -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Carrito de compras">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Tu Carrito</h3>
+      <button type="button" id="closeCartBtn" class="close-btn" aria-label="Cerrar carrito">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-shipping-box">
+      <label for="shippingZoneSelect" class="cart-shipping-label">Zona de envío:</label>
+      <select id="shippingZoneSelect" class="cart-shipping-select">
+        <option value="concepcion">Dentro de Concepción, Tucumán ($1.000)</option>
+        <option value="alrededores">Zonas alrededores (a concordar precio)</option>
+      </select>
+      <small id="shippingZoneNote" class="muted">Envíos a domicilio $1.000 solo zona dentro de Concepción, Tucumán.</small>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">$0</span>
+      </div>
+      <div class="cart-row">
+        <span>Envío</span>
+        <span id="cartShippingCost">$1.000</span>
+      </div>
+      <div class="cart-total">
+        <span>Total estimado</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <button type="button" id="checkoutWhatsappBtn" class="btn btn-whatsapp btn-block">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Enviar pedido por WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
