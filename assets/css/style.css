@@ -1,6 +1,3 @@
-/* ==========================================================================
-   BK.FixStore — Variables y Tokens (Negro Carbón, Rojo Neón y Plata)
-   ========================================================================== */
 :root {
   --bg: #0b0d12;
   --surface: #131722;
@@ -1362,6 +1359,26 @@ a {
   text-align: right;
 }
 
+.qv-model-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.qv-model-box[hidden] {
+  display: none;
+}
+
+.qv-variants-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.qv-variants-grid:has(#qvTypeFieldGroup[hidden]) {
+  grid-template-columns: 1fr;
+}
+
 .qv-actions {
   display: flex;
   align-items: center;
@@ -1687,6 +1704,12 @@ a {
   .cart-footer .btn-whatsapp {
     padding: 0.72rem 1rem;
     font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 460px) {
+  .qv-variants-grid {
+    grid-template-columns: 1fr;
   }
 }
 
