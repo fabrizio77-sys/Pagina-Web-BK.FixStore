@@ -100,7 +100,7 @@ const PRODUCTS = [
     image: "Airpods-pro-2.png",
     featured: 5,
     specs: [
-      { label: "Formato", value: "In-ear inalámbricos" },
+      { label: "Formato", value: "inalámbricos" },
       { label: "Estuche", value: "Estuche de carga portátil" },
       { label: "Conectividad", value: "Bluetooth" },
       { label: "Uso", value: "Música, videos y llamadas" }
@@ -154,7 +154,7 @@ const PRODUCTS = [
     specs: [
       { label: "Acabado / Tipo", value: "Opaca con aro magnético MagSafe" },
       { label: "Colores", value: "Consultar colores disponibles por WhatsApp" },
-      { label: "Modelos", value: "Consultar disponibilidad (iPhone 11 al 18 Pro Max)" }
+      { label: "Modelos", value: "Consultar disponibilidad (iPhone 11 al 17 Pro Max)" }
     ]
   },
   {
@@ -171,7 +171,7 @@ const PRODUCTS = [
     specs: [
       { label: "Variantes", value: "Antiespías y 9D" },
       { label: "Protección", value: "Rayones y golpes leves de pantalla" },
-      { label: "Modelos", value: "iPhone 11 al 18 Pro Max" }
+      { label: "Modelos", value: "iPhone 11 al 17 Pro Max" }
     ]
   },
   {
