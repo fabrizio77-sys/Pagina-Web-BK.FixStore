@@ -1,13 +1,9 @@
-/* ==========================================================================
-   BK.FixStore — Catálogo Dinámico, Vista Rápida y Pedido por WhatsApp
-   ========================================================================== */
-
 const CONFIG = {
   whatsappNumber: "5493865228991",
   instagramUrl: "https://www.instagram.com/bk.fixstore",
   concepcionShippingCost: 1000,
-  cartStorageKey: "bkfix_cart_v1",
-  checkoutFormStorageKey: "bkfix_checkout_form_v1",
+  cartStorageKey: "bkfix_cart_v2",
+  checkoutFormStorageKey: "bkfix_checkout_form_v2",
   imageBasePath: "imagen/"
 };
 
@@ -135,13 +131,30 @@ const PRODUCTS = [
     price: 5000,
     oldPrice: null,
     sale: false,
-    note: "Consultar disponibilidad por modelo",
+    note: "Colores a consultar · Elegí tu modelo",
     image: "funda-silicone-magsafe.png",
     featured: 7,
     specs: [
       { label: "Material / Tipo", value: "Silicon Case / Antishock" },
       { label: "Compatibilidad magnética", value: "Aro / sistema MagSafe" },
-      { label: "Stock / Modelos", value: "A consultar por WhatsApp" }
+      { label: "Colores", value: "A consultar por WhatsApp" }
+    ]
+  },
+  {
+    id: "funda-magsafe-opaca",
+    title: "Fundas MagSafe Opacas",
+    category: "fundas",
+    categoryLabel: "Fundas",
+    price: 7000,
+    oldPrice: null,
+    sale: false,
+    note: "Consultar colores disponibles y modelos",
+    image: "imagen/Fundas-MagSafe-Opacas.png",
+    featured: 8,
+    specs: [
+      { label: "Acabado / Tipo", value: "Opaca con aro magnético MagSafe" },
+      { label: "Colores", value: "Consultar colores disponibles por WhatsApp" },
+      { label: "Modelos", value: "Consultar disponibilidad (iPhone 11 al 18 Pro Max)" }
     ]
   },
   {
@@ -152,13 +165,13 @@ const PRODUCTS = [
     price: 4000,
     oldPrice: null,
     sale: false,
-    note: "Consultar modelos disponibles",
+    note: "Elegí modelo y tipo (9D o Antiespía)",
     image: "Templados-9D-Antiespias.png",
-    featured: 8,
+    featured: 9,
     specs: [
       { label: "Variantes", value: "Antiespías y 9D" },
       { label: "Protección", value: "Rayones y golpes leves de pantalla" },
-      { label: "Modelos", value: "Consultar disponibilidad" }
+      { label: "Modelos", value: "iPhone 11 al 18 Pro Max" }
     ]
   },
   {
@@ -171,7 +184,7 @@ const PRODUCTS = [
     sale: false,
     note: "Protección para lentes traseros",
     image: "Cubre-Camaras-17-PRO-17-PRO-MAX.png",
-    featured: 9,
+    featured: 10,
     specs: [
       { label: "Modelos compatibles", value: "17 PRO / 17 PRO MAX" },
       { label: "Zona protegida", value: "Módulo de cámaras traseras" },
@@ -181,7 +194,7 @@ const PRODUCTS = [
 ];
 
 /* ==========================================================================
-   Helpers de Almacenamiento, Imágenes y Formato
+   Helpers de Almacenamiento, Variantes, Imágenes y Formato
    ========================================================================== */
 function readStorage(key, fallback) {
   try {
@@ -200,16 +213,37 @@ function writeStorage(key, value) {
   }
 }
 
+function requiresModelSelection(product) {
+  return Boolean(product && (product.category === "fundas" || product.category === "templados"));
+}
+
+function requiresTemperedTypeSelection(product) {
+  return Boolean(product && product.category === "templados");
+}
+
+function formatProductVariantTitle(baseTitle, model = "", variantType = "") {
+  const parts = [model, variantType].map((v) => String(v || "").trim()).filter(Boolean);
+  return parts.length > 0 ? `${baseTitle} (${parts.join(" · ")})` : baseTitle;
+}
+
 function sanitizeCart(rawCart) {
   if (!Array.isArray(rawCart)) return [];
   return rawCart
-    .filter((item) => item && typeof item.id === "string" && PRODUCTS.some((p) => p.id === item.id))
+    .filter((item) => item && typeof item.productId === "string" && PRODUCTS.some((p) => p.id === item.productId))
     .map((item) => {
-      const product = PRODUCTS.find((p) => p.id === item.id);
+      const product = PRODUCTS.find((p) => p.id === item.productId);
       const qty = Math.max(1, Math.min(99, parseInt(item.qty, 10) || 1));
+      const model = typeof item.model === "string" ? item.model.trim() : "";
+      const variantType = typeof item.variantType === "string" ? item.variantType.trim() : "";
+      const variantSuffix = [model, variantType].filter(Boolean).join("__");
+      const cartKey = variantSuffix ? `${product.id}__${variantSuffix}` : product.id;
+
       return {
-        id: product.id,
-        title: product.title,
+        id: cartKey,
+        productId: product.id,
+        title: formatProductVariantTitle(product.title, model, variantType),
+        model,
+        variantType,
         price: product.price,
         qty
       };
@@ -228,7 +262,7 @@ function normalizeText(str) {
   return String(str || "")
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[̀-ͯ]/g, "")
     .trim();
 }
 
@@ -280,8 +314,7 @@ const DEFAULT_CHECKOUT_FORM = {
   customerName: "",
   customerStreet: "",
   customerNeighborhood: "",
-  paymentMethod: "Efectivo",
-  deviceModelSelect: ""
+  paymentMethod: "Efectivo"
 };
 
 const savedForm = readStorage(CONFIG.checkoutFormStorageKey, {});
@@ -334,7 +367,6 @@ const dom = {
   customerStreetInput: document.getElementById("customerStreetInput"),
   customerNeighborhoodInput: document.getElementById("customerNeighborhoodInput"),
   paymentMethodSelect: document.getElementById("paymentMethodSelect"),
-  deviceModelSelect: document.getElementById("deviceModelSelect"),
   cartSubtotal: document.getElementById("cartSubtotal"),
   cartShipping: document.getElementById("cartShipping"),
   cartTotal: document.getElementById("cartTotal"),
@@ -354,6 +386,11 @@ const dom = {
   qvNote: document.getElementById("qvNote"),
   qvSpecsBox: document.getElementById("qvSpecsBox"),
   qvSpecsList: document.getElementById("qvSpecsList"),
+  qvModelBox: document.getElementById("qvModelBox"),
+  qvModelSelect: document.getElementById("qvModelSelect"),
+  qvTypeFieldGroup: document.getElementById("qvTypeFieldGroup"),
+  qvTypeSelect: document.getElementById("qvTypeSelect"),
+  qvColorConsultNote: document.getElementById("qvColorConsultNote"),
   qvQtyMinus: document.getElementById("qvQtyMinus"),
   qvQtyValue: document.getElementById("qvQtyValue"),
   qvQtyPlus: document.getElementById("qvQtyPlus"),
@@ -435,6 +472,7 @@ function renderProducts() {
 
   dom.productsGrid.innerHTML = filtered
     .map((p) => {
+      const needsModel = requiresModelSelection(p);
       return `
         <article class="product-card" data-category="${p.category}" data-product="${p.id}">
           ${p.sale ? `<span class="badge sale">Oferta</span>` : ""}
@@ -448,7 +486,8 @@ function renderProducts() {
           </p>
           ${p.note ? `<p class="product-note">${p.note}</p>` : ""}
           <button type="button" class="btn btn-primary btn-sm" data-add-id="${p.id}">
-            <i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Agregar al Carrito
+            <i class="fa-solid ${needsModel ? "fa-mobile-screen-button" : "fa-cart-plus"}" aria-hidden="true"></i>
+            ${needsModel ? "Elegir Modelo" : "Agregar al Carrito"}
           </button>
         </article>
       `;
@@ -468,7 +507,14 @@ function renderProducts() {
   });
 
   dom.productsGrid.querySelectorAll("[data-add-id]").forEach((btn) => {
-    btn.addEventListener("click", () => addToCart(btn.dataset.addId, 1));
+    btn.addEventListener("click", () => {
+      const prod = PRODUCTS.find((p) => p.id === btn.dataset.addId);
+      if (requiresModelSelection(prod)) {
+        openQuickView(prod.id);
+        return;
+      }
+      addToCart(btn.dataset.addId, 1);
+    });
   });
 
   dom.productsGrid.querySelectorAll("[data-qv-id]").forEach((el) => {
@@ -518,10 +564,18 @@ function syncQuickViewWhatsappLink() {
   const product = PRODUCTS.find((p) => p.id === state.quickViewProductId);
   if (!product) return;
 
+  const needsModel = requiresModelSelection(product);
+  const needsType = requiresTemperedTypeSelection(product);
+  const selectedModel = needsModel && dom.qvModelSelect ? dom.qvModelSelect.value.trim() : "";
+  const selectedType = needsType && dom.qvTypeSelect ? dom.qvTypeSelect.value.trim() : "";
+  const variantParts = [selectedModel, selectedType].filter(Boolean);
+  const variantText = variantParts.length > 0 ? ` (${variantParts.join(" · ")})` : "";
+  const colorNote = product.category === "fundas" ? " · Colores a consultar" : "";
   const qtyText = state.quickViewQty > 1 ? ` (${state.quickViewQty} unidades)` : "";
   const msg =
-    `Hola *BK.FixStore*! Quería consultar por este producto:\n` +
-    `• *${product.title}*${qtyText} — ${formatARS(product.price)}`;
+    `Hola *BK.FixStore*! Quería consultar por este producto:
+` +
+    `• *${product.title}*${variantText}${colorNote}${qtyText} — ${formatARS(product.price)}`;
 
   dom.qvWhatsappBtn.href = buildWhatsappUrl(msg);
 }
@@ -586,6 +640,26 @@ function openQuickView(productId) {
     }
   }
 
+  if (dom.qvModelBox && dom.qvModelSelect) {
+    const needsModel = requiresModelSelection(product);
+    const needsType = requiresTemperedTypeSelection(product);
+
+    dom.qvModelBox.hidden = !needsModel;
+    dom.qvModelSelect.value = "";
+    dom.qvModelSelect.classList.remove("input-error");
+
+    if (dom.qvTypeFieldGroup) {
+      dom.qvTypeFieldGroup.hidden = !needsType;
+    }
+    if (dom.qvTypeSelect) {
+      dom.qvTypeSelect.value = "";
+      dom.qvTypeSelect.classList.remove("input-error");
+    }
+    if (dom.qvColorConsultNote) {
+      dom.qvColorConsultNote.hidden = product.category !== "fundas";
+    }
+  }
+
   syncQuickViewWhatsappLink();
 
   dom.quickViewModal.hidden = false;
@@ -634,19 +708,27 @@ function clearFieldErrors() {
   });
 }
 
-function addToCart(productId, qty = 1) {
+function addToCart(productId, qty = 1, model = "", variantType = "") {
   const product = PRODUCTS.find((p) => p.id === productId);
   if (!product) return;
 
+  const cleanModel = String(model || "").trim();
+  const cleanVariantType = String(variantType || "").trim();
+  const variantSuffix = [cleanModel, cleanVariantType].filter(Boolean).join("__");
+  const cartKey = variantSuffix ? `${product.id}__${variantSuffix}` : product.id;
+  const displayTitle = formatProductVariantTitle(product.title, cleanModel, cleanVariantType);
   const safeQty = Math.max(1, Math.min(99, parseInt(qty, 10) || 1));
-  const existing = state.cart.find((item) => item.id === productId);
+  const existing = state.cart.find((item) => item.id === cartKey);
 
   if (existing) {
     existing.qty = Math.min(99, existing.qty + safeQty);
   } else {
     state.cart.push({
-      id: product.id,
-      title: product.title,
+      id: cartKey,
+      productId: product.id,
+      title: displayTitle,
+      model: cleanModel,
+      variantType: cleanVariantType,
       price: product.price,
       qty: safeQty
     });
@@ -656,13 +738,13 @@ function addToCart(productId, qty = 1) {
   renderCart();
   showToast(
     safeQty > 1
-      ? `Agregados ${safeQty}x ${product.title}`
-      : `Agregado: ${product.title}`
+      ? `Agregados ${safeQty}x ${displayTitle}`
+      : `Agregado: ${displayTitle}`
   );
 }
 
-function updateItemQty(productId, delta) {
-  const idx = state.cart.findIndex((item) => item.id === productId);
+function updateItemQty(cartItemId, delta) {
+  const idx = state.cart.findIndex((item) => item.id === cartItemId);
   if (idx === -1) return;
 
   state.cart[idx].qty += delta;
@@ -865,8 +947,7 @@ function bindEvents() {
     { el: dom.customerNameInput, key: "customerName" },
     { el: dom.customerStreetInput, key: "customerStreet" },
     { el: dom.customerNeighborhoodInput, key: "customerNeighborhood" },
-    { el: dom.paymentMethodSelect, key: "paymentMethod" },
-    { el: dom.deviceModelSelect, key: "deviceModelSelect" }
+    { el: dom.paymentMethodSelect, key: "paymentMethod" }
   ];
 
   fieldBindings.forEach(({ el, key }) => {
@@ -914,7 +995,6 @@ function bindEvents() {
       const street = (state.checkoutForm.customerStreet || "").trim();
       const neighborhood = (state.checkoutForm.customerNeighborhood || "").trim();
       const payment = (state.checkoutForm.paymentMethod || "A coordinar").trim();
-      const model = (state.checkoutForm.deviceModelSelect || "").trim();
 
       const isDelivery = state.shippingZone === "concepcion" || state.shippingZone === "alrededores";
 
@@ -955,18 +1035,26 @@ function bindEvents() {
         `*Cliente:* ${name}`,
         isDelivery ? `*Calle y altura:* ${street}` : null,
         isDelivery ? `*Barrio / Zona y referencias:* ${neighborhood}` : null,
-        `*Forma de pago:* ${payment}`,
-        model ? `*Modelo de iPhone:* ${model}` : null
+        `*Forma de pago:* ${payment}`
       ].filter(Boolean);
 
       const message =
-        `Hola *BK.FixStore*! Quiero realizar este pedido:\n\n` +
-        `*Productos:*\n` +
-        productLines.join("\n") +
-        `\n\n*Datos de entrega y contacto:*\n` +
-        clientLines.join("\n") +
-        `\n\n${shipping.whatsappLine}` +
-        `\n*Total estimado: ${shipping.totalText}*`;
+        `Hola *BK.FixStore*! Quiero realizar este pedido:
+
+` +
+        `*Productos:*
+` +
+        productLines.join("") +
+        `
+
+*Datos de entrega y contacto:*
+` +
+        clientLines.join("") +
+        `
+
+${shipping.whatsappLine}` +
+        `
+*Total estimado: ${shipping.totalText}*`;
 
       window.open(buildWhatsappUrl(message), "_blank", "noopener,noreferrer");
     });
@@ -980,6 +1068,20 @@ function bindEvents() {
   if (dom.quickViewModal) {
     dom.quickViewModal.addEventListener("click", (e) => {
       if (e.target === dom.quickViewModal) closeQuickView();
+    });
+  }
+
+  if (dom.qvModelSelect) {
+    dom.qvModelSelect.addEventListener("change", () => {
+      dom.qvModelSelect.classList.remove("input-error");
+      syncQuickViewWhatsappLink();
+    });
+  }
+
+  if (dom.qvTypeSelect) {
+    dom.qvTypeSelect.addEventListener("change", () => {
+      dom.qvTypeSelect.classList.remove("input-error");
+      syncQuickViewWhatsappLink();
     });
   }
 
@@ -1002,7 +1104,37 @@ function bindEvents() {
   if (dom.qvAddToCartBtn) {
     dom.qvAddToCartBtn.addEventListener("click", () => {
       if (!state.quickViewProductId) return;
-      addToCart(state.quickViewProductId, state.quickViewQty);
+      const product = PRODUCTS.find((p) => p.id === state.quickViewProductId);
+      if (!product) return;
+
+      let selectedModel = "";
+      let selectedType = "";
+
+      if (requiresModelSelection(product)) {
+        selectedModel = dom.qvModelSelect ? dom.qvModelSelect.value.trim() : "";
+        if (!selectedModel) {
+          if (dom.qvModelSelect) {
+            dom.qvModelSelect.classList.add("input-error");
+            dom.qvModelSelect.focus();
+          }
+          showToast("Seleccioná el modelo de iPhone");
+          return;
+        }
+      }
+
+      if (requiresTemperedTypeSelection(product)) {
+        selectedType = dom.qvTypeSelect ? dom.qvTypeSelect.value.trim() : "";
+        if (!selectedType) {
+          if (dom.qvTypeSelect) {
+            dom.qvTypeSelect.classList.add("input-error");
+            dom.qvTypeSelect.focus();
+          }
+          showToast("Seleccioná el tipo de templado (9D o Antiespía)");
+          return;
+        }
+      }
+
+      addToCart(state.quickViewProductId, state.quickViewQty, selectedModel, selectedType);
       closeQuickView();
     });
   }
